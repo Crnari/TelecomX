@@ -133,7 +133,8 @@ evasión por cliente. Este análisis provee las variables candidatas.
 ```
 TelecomX_LATAM/
 ├── data/
-│   ├── raw/                    JSON original + diccionario de datos
+│   ├── TelecomX_diccionario.md Diccionario de datos
+│   ├── raw/                    JSON original
 │   └── processed/              Dataset limpio (CSV)
 ├── images/                     Gráficos exportados
 ├── notebooks/
