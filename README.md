@@ -200,6 +200,17 @@ TelecomX_LATAM/
 Python (pandas, NumPy, Matplotlib, Seaborn) · Jupyter · Power BI (Power Query, DAX,
 formato PBIP)
 
+## Uso de IA
+
+Usé Claude (Anthropic) como asistente en tres tareas concretas:
+
+- **Depuración:** revisión de código y resolución de errores.
+- **Documentación:** mejora de la redacción del informe y de este README.
+- **Visualización:** mejoras de diseño en los gráficos y en el panel de Power BI.
+
+El análisis, las hipótesis, las decisiones de limpieza y las conclusiones son mías.
+Revisé cada sugerencia y la contrasté con los datos antes de incorporarla.
+
 ## Próximo paso
 
 La segunda parte del proyecto construye un modelo predictivo que estime la
