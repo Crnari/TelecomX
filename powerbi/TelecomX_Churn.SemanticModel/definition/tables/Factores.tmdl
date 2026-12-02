@@ -1,0 +1,35 @@
+table Factores
+	lineageTag: c9430d34-2fa4-4e49-acb3-a279d799446e
+
+	column Factor
+		dataType: string
+		lineageTag: a81ba4e6-c0a7-4254-95c6-0839a348a9f5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Factor]
+		sortByColumn: Orden
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9a543dba-cd79-4e16-9707-d64d784027f8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+	partition Factores = calculated
+		mode: import
+		source =
+				DATATABLE (
+				    "Factor", STRING,
+				    "Orden", INTEGER,
+				    {
+				        { "Con internet y sin servicios adicionales", 1 },
+				        { "Primer año (0-11 meses)", 2 },
+				        { "Pago con cheque electrónico", 3 },
+				        { "Contrato mes a mes", 4 },
+				        { "Internet por fibra óptica", 5 }
+				    }
+				)
+

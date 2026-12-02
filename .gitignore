@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+# Power BI (.pbip): configuración local y caché del modelo
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

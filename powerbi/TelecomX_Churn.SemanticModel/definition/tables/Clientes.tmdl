@@ -1,0 +1,351 @@
+table Clientes
+	lineageTag: 8330a162-86cd-4184-92c3-696bda259dab
+
+	column customer_id
+		dataType: string
+		lineageTag: 13d3538c-ab65-4f41-a7e2-d73b3949ae35
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column churn
+		dataType: string
+		lineageTag: 1ec4eb8b-2a5b-4b4b-bc38-5532ab9a5b65
+		summarizeBy: none
+		sourceColumn: churn
+
+		annotation SummarizationSetBy = Automatic
+
+	column gender
+		dataType: string
+		lineageTag: 83e56c29-665e-4e95-9a5a-94293eae868a
+		summarizeBy: none
+		sourceColumn: gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column senior_citizen
+		dataType: string
+		lineageTag: bf2a64ad-7e59-4a3e-aaf5-3d06c9f9d7cd
+		summarizeBy: none
+		sourceColumn: senior_citizen
+
+		annotation SummarizationSetBy = Automatic
+
+	column partner
+		dataType: string
+		lineageTag: 7f05916f-2580-4f98-bd48-36644373ab03
+		summarizeBy: none
+		sourceColumn: partner
+
+		annotation SummarizationSetBy = Automatic
+
+	column dependents
+		dataType: string
+		lineageTag: 6deb0e8c-39d4-4537-ab73-90918f8f2a28
+		summarizeBy: none
+		sourceColumn: dependents
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure
+		dataType: int64
+		formatString: 0
+		lineageTag: 966c1979-0402-4f9b-9b45-6053ffbad77a
+		summarizeBy: sum
+		sourceColumn: tenure
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone_service
+		dataType: string
+		lineageTag: 88b2f0e2-37fd-47cd-bff8-4dd044fc1d24
+		summarizeBy: none
+		sourceColumn: phone_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column multiple_lines
+		dataType: string
+		lineageTag: e86deb40-9c7a-487f-92ee-53d910449bb9
+		summarizeBy: none
+		sourceColumn: multiple_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column internet_service
+		dataType: string
+		lineageTag: 2e9b662c-4b9d-49cc-b45c-ae1f7093c9ad
+		summarizeBy: none
+		sourceColumn: internet_service
+
+		annotation SummarizationSetBy = Automatic
+
+	column online_security
+		dataType: string
+		lineageTag: a96d21ed-32ea-42c3-b264-65c3163e514a
+		summarizeBy: none
+		sourceColumn: online_security
+
+		annotation SummarizationSetBy = Automatic
+
+	column online_backup
+		dataType: string
+		lineageTag: 45c184d9-8c32-418b-a733-d8416506d2ba
+		summarizeBy: none
+		sourceColumn: online_backup
+
+		annotation SummarizationSetBy = Automatic
+
+	column device_protection
+		dataType: string
+		lineageTag: 8c3afea2-c30e-4ff0-94b9-d9de5d9087da
+		summarizeBy: none
+		sourceColumn: device_protection
+
+		annotation SummarizationSetBy = Automatic
+
+	column tech_support
+		dataType: string
+		lineageTag: 54fd3824-561c-4676-9966-60f99cf450ce
+		summarizeBy: none
+		sourceColumn: tech_support
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_tv
+		dataType: string
+		lineageTag: 7cbbfc9e-f10b-43b4-ae00-42ea3a71abeb
+		summarizeBy: none
+		sourceColumn: streaming_tv
+
+		annotation SummarizationSetBy = Automatic
+
+	column streaming_movies
+		dataType: string
+		lineageTag: 40f2cbe8-afad-482d-9939-05c06ca833d1
+		summarizeBy: none
+		sourceColumn: streaming_movies
+
+		annotation SummarizationSetBy = Automatic
+
+	column contract
+		dataType: string
+		lineageTag: 9c23d301-b954-47fe-8b3e-d29f15f72590
+		summarizeBy: none
+		sourceColumn: contract
+
+		annotation SummarizationSetBy = Automatic
+
+	column paperless_billing
+		dataType: string
+		lineageTag: b31c53e5-312c-4771-87af-76407d2a21a2
+		summarizeBy: none
+		sourceColumn: paperless_billing
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 96c2397d-5e9c-4bb3-ba6c-0134662a3cc7
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column monthly_charges
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: ffa7ff7e-10d3-4229-aab1-73e38e6fc49c
+		summarizeBy: sum
+		sourceColumn: monthly_charges
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_charges
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: bb626a18-1ee1-42c5-b30f-65a949d4499c
+		summarizeBy: sum
+		sourceColumn: total_charges
+
+		annotation SummarizationSetBy = Automatic
+
+	column service_count
+		dataType: int64
+		formatString: 0
+		lineageTag: f8481b12-2fc1-4c31-aa94-1de509c67ed0
+		summarizeBy: none
+		sourceColumn: service_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column tenure_grupo
+		dataType: string
+		lineageTag: cdf2c82d-6542-473d-b306-bbd4ea36326a
+		summarizeBy: none
+		sourceColumn: tenure_grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contrato
+		dataType: string
+		lineageTag: 4f1c8f47-5f6f-40e6-90fc-60b3fc5d6bdb
+		summarizeBy: none
+		sourceColumn: Contrato
+		sortByColumn: 'Contrato orden'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Contrato orden'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 76bae2d0-c7d4-4616-9436-35338807f4fa
+		summarizeBy: none
+		sourceColumn: Contrato orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Método de pago'
+		dataType: string
+		lineageTag: aa851909-c370-40ba-a6eb-574ad3aee0fe
+		summarizeBy: none
+		sourceColumn: Método de pago
+
+		annotation SummarizationSetBy = Automatic
+
+	column Internet
+		dataType: string
+		lineageTag: b6c116fe-fa04-4693-b0f3-d750dce637d6
+		summarizeBy: none
+		sourceColumn: Internet
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Con internet'
+		dataType: string
+		lineageTag: 3d2aae47-eb27-4a69-ab64-a8be5eacb488
+		summarizeBy: none
+		sourceColumn: Con internet
+
+		annotation SummarizationSetBy = Automatic
+
+	column Antigüedad
+		dataType: string
+		lineageTag: 95abaac6-8d38-4259-a1b3-b84d48c70e0a
+		summarizeBy: none
+		sourceColumn: Antigüedad
+		sortByColumn: 'Antigüedad orden'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Antigüedad orden'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: acc91dda-aef2-4360-bb95-1f31a6c00dfa
+		summarizeBy: none
+		sourceColumn: Antigüedad orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Género
+		dataType: string
+		lineageTag: 8e3bb185-bddd-4a46-a58e-ab0a9389c360
+		summarizeBy: none
+		sourceColumn: Género
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mayor de 65'
+		dataType: string
+		lineageTag: 8f26a6bf-8e81-4b4c-855d-032c65f6113c
+		summarizeBy: none
+		sourceColumn: Mayor de 65
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Tiene pareja'
+		dataType: string
+		lineageTag: 0b93bd2f-6bef-4577-8808-7b5d9bffa752
+		summarizeBy: none
+		sourceColumn: Tiene pareja
+
+		annotation SummarizationSetBy = Automatic
+
+	column Abandonó
+		dataType: string
+		lineageTag: 33f7ca01-3102-4320-ab8d-91ae34c5c83e
+		summarizeBy: none
+		sourceColumn: Abandonó
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Clientes = m
+		mode: import
+		source =
+				// Consulta "Clientes" — Power Query (M)
+				// Fuente única: data/processed/TelecomX_Data_clean.csv (generado por el notebook).
+				// Requiere el parámetro de texto RutaProyecto = carpeta raíz del repo, terminada en "\".
+				// Ejemplo: C:\Users\<usuario>\Documents\Proyectos\TelecomX_LATAM\
+				
+				let
+				    Origen = Csv.Document(
+				        File.Contents(RutaProyecto & "data\processed\TelecomX_Data_clean.csv"),
+				        [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Encabezados,
+				        {
+				            {"tenure", Int64.Type},
+				            {"monthly_charges", Currency.Type},
+				            {"total_charges", Currency.Type},
+				            {"service_count", Int64.Type}
+				        },
+				        "en-US"   // el CSV usa punto decimal
+				    ),
+				
+				    // Etiquetas en español, mismo mapeo que ETIQUETAS_ES del notebook
+				    Contrato = Table.AddColumn(Tipos, "Contrato", each
+				        if [contract] = "Month-to-month" then "Mes a mes"
+				        else if [contract] = "One year" then "Un año"
+				        else "Dos años", type text),
+				    ContratoOrden = Table.AddColumn(Contrato, "Contrato orden", each
+				        if [contract] = "Month-to-month" then 1
+				        else if [contract] = "One year" then 2 else 3, Int64.Type),
+				
+				    Pago = Table.AddColumn(ContratoOrden, "Método de pago", each
+				        if [payment_method] = "Electronic check" then "Cheque electrónico"
+				        else if [payment_method] = "Mailed check" then "Cheque por correo"
+				        else if [payment_method] = "Bank transfer (automatic)" then "Transferencia (automática)"
+				        else "Tarjeta de crédito (automática)", type text),
+				
+				    Internet = Table.AddColumn(Pago, "Internet", each
+				        if [internet_service] = "Fiber optic" then "Fibra óptica"
+				        else if [internet_service] = "DSL" then "DSL"
+				        else "Sin internet", type text),
+				    ConInternet = Table.AddColumn(Internet, "Con internet", each
+				        if [internet_service] = "No" then "No" else "Sí", type text),
+				
+				    Antiguedad = Table.AddColumn(ConInternet, "Antigüedad", each [tenure_grupo] & " meses", type text),
+				    AntiguedadOrden = Table.AddColumn(Antiguedad, "Antigüedad orden", each
+				        if [tenure_grupo] = "0-11" then 1
+				        else if [tenure_grupo] = "12-23" then 2
+				        else if [tenure_grupo] = "24-47" then 3 else 4, Int64.Type),
+				
+				    Genero = Table.AddColumn(AntiguedadOrden, "Género", each
+				        if [gender] = "Female" then "Femenino" else "Masculino", type text),
+				    Senior = Table.AddColumn(Genero, "Mayor de 65", each
+				        if [senior_citizen] = "Yes" then "Sí" else "No", type text),
+				    Pareja = Table.AddColumn(Senior, "Tiene pareja", each
+				        if [partner] = "Yes" then "Sí" else "No", type text),
+				    Evasion = Table.AddColumn(Pareja, "Abandonó", each
+				        if [churn] = "Yes" then "Sí" else "No", type text)
+				in
+				    Evasion
+
+	annotation PBI_ResultType = Table
+

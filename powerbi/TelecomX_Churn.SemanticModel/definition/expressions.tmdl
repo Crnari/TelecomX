@@ -1,0 +1,10 @@
+/// Carpeta raiz del repositorio 
+expression RutaProyecto =
+		let
+		    Source = "C:\Users\crist\Documents\Proyectos\TelecomX_LATAM\" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+		in
+		    Source
+	lineageTag: a1bcaa9e-012b-430f-98e3-273dd3a870aa
+
+	annotation PBI_ResultType = Text
+

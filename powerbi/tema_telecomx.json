@@ -1,0 +1,34 @@
+{
+  "name": "Telecom X",
+  "dataColors": ["#2F6DB5", "#9DB7D5", "#C8423B", "#5B6B7A", "#E39A3B", "#4F9A6E", "#B8C2CC", "#7A5BA6"],
+  "background": "#FFFFFF",
+  "foreground": "#1F2A36",
+  "tableAccent": "#2F6DB5",
+  "good": "#4F9A6E",
+  "neutral": "#E39A3B",
+  "bad": "#C8423B",
+  "maximum": "#C8423B",
+  "center": "#F4F1EC",
+  "minimum": "#2F6DB5",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#1F2A36" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#1F2A36" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#3E4C5A" },
+    "callout": { "fontFace": "Segoe UI Light", "fontSize": 30, "color": "#1F2A36" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "show": true, "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": false }],
+        "dropShadow": [{ "show": false }],
+        "visualHeader": [{ "show": false }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#F6F7F9" } }, "transparency": 0 }]
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+// =====================================================================
+// Medidas DAX del panel Telecom X: copia de referencia legible.
+// Fuente real: TelecomX_Churn.SemanticModel/definition/tables/_Medidas.tmdl
+// Valores de referencia (notebook): 7.043 clientes, 1.869 perdidos, tasa 26,54%,
+// facturación mensual perdida 139.130,85 (30,5% del total).
+// =====================================================================
+
+// ---- Base ----
+
+Clientes =   // formato: #,0
+    COUNTROWS ( Clientes )
+
+Clientes perdidos =   // formato: #,0
+    CALCULATE ( [Clientes], Clientes[churn] = "Yes" )
+
+Clientes con internet =   // formato: #,0
+    CALCULATE ( [Clientes], Clientes[Con internet] = "Sí" )
+
+
+// ---- Tasas ----
+
+Tasa de evasión =   // formato: 0.0%
+    DIVIDE ( [Clientes perdidos] + 0, [Clientes] )
+
+Tasa base =   // formato: 0.0%
+    CALCULATE ( [Tasa de evasión], ALL ( Clientes ) )
+
+Diferencia vs base (pp) =   // formato: +0.0;-0.0;0.0
+    ( [Tasa de evasión] - [Tasa base] ) * 100
+
+Tasa de evasión (con internet) =   // formato: 0.0%
+    CALCULATE ( [Tasa de evasión], Clientes[Con internet] = "Sí" )
+
+
+// ---- Ingresos ----
+
+Ingreso mensual perdido =   // formato: #,0
+    CALCULATE ( SUM ( Clientes[monthly_charges] ), Clientes[churn] = "Yes" )
+
+% ingreso mensual perdido =   // formato: 0.0%
+    DIVIDE ( [Ingreso mensual perdido], SUM ( Clientes[monthly_charges] ) )
+
+
+// ---- Gráficos ----
+
+Tasa del factor =   // formato: 0.0%
+    SWITCH (
+        SELECTEDVALUE ( Factores[Orden] ),
+        1, CALCULATE ( [Tasa de evasión], Clientes[Con internet] = "Sí", Clientes[service_count] = 0 ),
+        2, CALCULATE ( [Tasa de evasión], Clientes[tenure_grupo] = "0-11" ),
+        3, CALCULATE ( [Tasa de evasión], Clientes[payment_method] = "Electronic check" ),
+        4, CALCULATE ( [Tasa de evasión], Clientes[contract] = "Month-to-month" ),
+        5, CALCULATE ( [Tasa de evasión], Clientes[internet_service] = "Fiber optic" )
+    )
+
+Clientes del factor =   // formato: #,0
+    SWITCH (
+        SELECTEDVALUE ( Factores[Orden] ),
+        1, CALCULATE ( [Clientes], Clientes[Con internet] = "Sí", Clientes[service_count] = 0 ),
+        2, CALCULATE ( [Clientes], Clientes[tenure_grupo] = "0-11" ),
+        3, CALCULATE ( [Clientes], Clientes[payment_method] = "Electronic check" ),
+        4, CALCULATE ( [Clientes], Clientes[contract] = "Month-to-month" ),
+        5, CALCULATE ( [Clientes], Clientes[internet_service] = "Fiber optic" )
+    )
+
+Tasa sobre base =   // formato: 0.0%
+    VAR t = [Tasa de evasión]
+    RETURN IF ( t > [Tasa base], t )
+
+Tasa bajo base =   // formato: 0.0%
+    VAR t = [Tasa de evasión]
+    RETURN IF ( t <= [Tasa base], t )
+
+Tasa sobre base (con internet) =   // formato: 0.0%
+    VAR t = [Tasa de evasión (con internet)]
+    RETURN IF ( t > [Tasa base], t )
+
+Tasa bajo base (con internet) =   // formato: 0.0%
+    VAR t = [Tasa de evasión (con internet)]
+    RETURN IF ( t <= [Tasa base], t )
+
+Tasa del factor (sobre base) =   // formato: 0.0%
+    VAR t = [Tasa del factor]
+    RETURN IF ( t > [Tasa base], t )
+
+Tasa del factor (bajo base) =   // formato: 0.0%
+    VAR t = [Tasa del factor]
+    RETURN IF ( t <= [Tasa base], t )
+
+
+// ---- Solapamiento ----
+
+% de la fila =   // formato: 0.0%
+    DIVIDE ( [Clientes], CALCULATE ( [Clientes], ALLSELECTED ( Clientes[Método de pago] ) ) )
+
+
+// ---- Formato ----
+
+Color calor =
+    VAR t = [Tasa de evasión]
+    RETURN
+        SWITCH (
+            TRUE (),
+            ISBLANK ( t ), BLANK (),
+            t >= 0.45, "#D9534F",
+            t >= 0.30, "#EE9A95",
+            t > [Tasa base], "#F8D3D0",
+            t >= 0.10, "#E3ECF7",
+            "#C3D6EE"
+        )
+
+Color texto calor =
+    IF ( [Tasa de evasión] >= 0.45, "#FFFFFF", "#1F2A36" )
+
+Color solapamiento =
+    VAR p = [% de la fila]
+    RETURN
+        SWITCH (
+            TRUE (),
+            ISBLANK ( p ), BLANK (),
+            p >= 0.40, "#2F6DB5",
+            p >= 0.30, "#7FA3D1",
+            p >= 0.20, "#C3D6EE",
+            "#EEF3F9"
+        )
+
+Color texto solapamiento =
+    IF ( [% de la fila] >= 0.40, "#FFFFFF", "#1F2A36" )
+
+
+// ---- Etiquetas ----
+
+Etiqueta n =
+    "n=" & FORMAT ( [Clientes], "#,0", "es-ES" )
+
+
+// ---- Tabla calculada Factores (portada) ----
+
+Factores =
+    DATATABLE (
+        "Factor", STRING,
+        "Orden", INTEGER,
+        {
+            { "Con internet y sin servicios adicionales", 1 },
+            { "Primer año (0-11 meses)", 2 },
+            { "Pago con cheque electrónico", 3 },
+            { "Contrato mes a mes", 4 },
+            { "Internet por fibra óptica", 5 }
+        }
+    )

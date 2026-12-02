@@ -1,0 +1,181 @@
+table _Medidas
+	lineageTag: 021afa71-58ec-4941-9cbd-704900b23899
+
+	measure Clientes = COUNTROWS ( Clientes )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 0b92d67c-be95-4887-9f18-28bd05d90524
+
+	measure 'Clientes perdidos' = CALCULATE ( [Clientes], Clientes[churn] = "Yes" )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: b940f03b-5b8e-4575-bac1-1fb7c0dfbc63
+
+	measure 'Tasa de evasión' = DIVIDE ( [Clientes perdidos] + 0, [Clientes] )
+		formatString: 0.0%
+		displayFolder: Tasas
+		lineageTag: 617a9de7-a381-40e7-a5b1-df9a7cc654e9
+
+	measure 'Tasa base' = CALCULATE ( [Tasa de evasión], ALL ( Clientes ) )
+		formatString: 0.0%
+		displayFolder: Tasas
+		lineageTag: e2387805-f83d-480d-afb8-3f439052f894
+
+	measure 'Diferencia vs base (pp)' = ( [Tasa de evasión] - [Tasa base] ) * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Tasas
+		lineageTag: abe12c39-a1c9-4d05-b740-9afb04125618
+
+	measure 'Ingreso mensual perdido' = CALCULATE ( SUM ( Clientes[monthly_charges] ), Clientes[churn] = "Yes" )
+		formatString: #,0
+		displayFolder: Ingresos
+		lineageTag: ddba45b4-d2e8-4922-a3ea-1e8cb9ca0a20
+
+	measure '% ingreso mensual perdido' = DIVIDE ( [Ingreso mensual perdido], SUM ( Clientes[monthly_charges] ) )
+		formatString: 0.0%
+		displayFolder: Ingresos
+		lineageTag: 79929720-f6f4-45e0-ab5d-8530ce65221b
+
+	measure 'Etiqueta n' = "n=" & FORMAT ( [Clientes], "#,0", "es-ES" )
+		displayFolder: Etiquetas
+		lineageTag: 741f824d-bae7-4117-8607-268c02698c4f
+
+	measure 'Tasa del factor' =
+			SWITCH (
+			    SELECTEDVALUE ( Factores[Orden] ),
+			    1, CALCULATE ( [Tasa de evasión], Clientes[Con internet] = "Sí", Clientes[service_count] = 0 ),
+			    2, CALCULATE ( [Tasa de evasión], Clientes[tenure_grupo] = "0-11" ),
+			    3, CALCULATE ( [Tasa de evasión], Clientes[payment_method] = "Electronic check" ),
+			    4, CALCULATE ( [Tasa de evasión], Clientes[contract] = "Month-to-month" ),
+			    5, CALCULATE ( [Tasa de evasión], Clientes[internet_service] = "Fiber optic" )
+			)
+		formatString: 0.0%
+		displayFolder: Gráficos
+		lineageTag: a148e084-f476-4823-b3b7-d0848c495f60
+
+	measure 'Clientes del factor' =
+			SWITCH (
+			    SELECTEDVALUE ( Factores[Orden] ),
+			    1, CALCULATE ( [Clientes], Clientes[Con internet] = "Sí", Clientes[service_count] = 0 ),
+			    2, CALCULATE ( [Clientes], Clientes[tenure_grupo] = "0-11" ),
+			    3, CALCULATE ( [Clientes], Clientes[payment_method] = "Electronic check" ),
+			    4, CALCULATE ( [Clientes], Clientes[contract] = "Month-to-month" ),
+			    5, CALCULATE ( [Clientes], Clientes[internet_service] = "Fiber optic" )
+			)
+		formatString: #,0
+		displayFolder: Gráficos
+		lineageTag: 72498514-3756-45ed-a914-27793c027c02
+
+	measure '% de la fila' = DIVIDE ( [Clientes], CALCULATE ( [Clientes], ALLSELECTED ( Clientes[Método de pago] ) ) )
+		formatString: 0.0%
+		displayFolder: Solapamiento
+		lineageTag: 0d63ecbc-b43f-4a88-aef1-93250739b473
+
+	measure 'Tasa de evasión (con internet)' = CALCULATE ( [Tasa de evasión], Clientes[Con internet] = "Sí" )
+		formatString: 0.0%
+		displayFolder: Tasas
+		lineageTag: d82903eb-0c7b-411e-afba-5454bb1f4a00
+
+	measure 'Clientes con internet' = CALCULATE ( [Clientes], Clientes[Con internet] = "Sí" )
+		formatString: #,0
+		displayFolder: Base
+		lineageTag: 9811d030-cf9f-4830-976d-475824b68cd1
+
+	measure 'Color calor' =
+			VAR t = [Tasa de evasión]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( t ), BLANK (),
+			        t >= 0.45, "#D9534F",
+			        t >= 0.30, "#EE9A95",
+			        t > [Tasa base], "#F8D3D0",
+			        t >= 0.10, "#E3ECF7",
+			        "#C3D6EE"
+			    )
+		displayFolder: Formato
+		lineageTag: 275f46f3-9b95-42ea-abc2-de3cc6aea41b
+
+	measure 'Tasa sobre base' =
+			VAR t = [Tasa de evasión]
+			RETURN IF ( t > [Tasa base], t )
+		formatString: 0.0%
+		displayFolder: Gráficos
+		lineageTag: e9ca50cc-db34-4071-86ad-f29cb53ce314
+
+	measure 'Tasa bajo base' =
+			VAR t = [Tasa de evasión]
+			RETURN IF ( t <= [Tasa base], t )
+		formatString: 0.0%
+		displayFolder: Gráficos
+		lineageTag: e3840c27-92e4-48bf-ac9e-c68f271231a5
+
+	measure 'Tasa sobre base (con internet)' =
+			VAR t = [Tasa de evasión (con internet)]
+			RETURN IF ( t > [Tasa base], t )
+		formatString: 0.0%
+		displayFolder: Gráficos
+		lineageTag: 0c49523f-c026-4dc0-ab4b-9bddee5203e1
+
+	measure 'Tasa bajo base (con internet)' =
+			VAR t = [Tasa de evasión (con internet)]
+			RETURN IF ( t <= [Tasa base], t )
+		formatString: 0.0%
+		displayFolder: Gráficos
+		lineageTag: c827ffc3-e131-4932-8535-b961ad3bc346
+
+	measure 'Color texto calor' = IF ( [Tasa de evasión] >= 0.45, "#FFFFFF", "#1F2A36" )
+		displayFolder: Formato
+		lineageTag: d59d5b8a-2db3-4655-b9a8-00acdfbb3c8e
+
+	measure 'Color solapamiento' =
+			VAR p = [% de la fila]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( p ), BLANK (),
+			        p >= 0.40, "#2F6DB5",
+			        p >= 0.30, "#7FA3D1",
+			        p >= 0.20, "#C3D6EE",
+			        "#EEF3F9"
+			    )
+		displayFolder: Formato
+		lineageTag: a78d0943-7dfc-455f-a7ff-e9321a0cd0dc
+
+	measure 'Color texto solapamiento' = IF ( [% de la fila] >= 0.40, "#FFFFFF", "#1F2A36" )
+		displayFolder: Formato
+		lineageTag: ce949c9b-05b7-4c5c-8c9a-4da159a53ffc
+
+	measure 'Tasa del factor (sobre base)' =
+			VAR t = [Tasa del factor]
+			RETURN IF ( t > [Tasa base], t )
+		formatString: 0.0%
+		displayFolder: Gráficos
+		lineageTag: b61ae378-d4b7-48fd-8b59-09ca561469e1
+
+	measure 'Tasa del factor (bajo base)' =
+			VAR t = [Tasa del factor]
+			RETURN IF ( t <= [Tasa base], t )
+		formatString: 0.0%
+		displayFolder: Gráficos
+		lineageTag: 5eac5c4a-bb41-412c-ac64-370794abeeab
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 4cc2da81-1930-421f-86b6-37c651c232d2
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t])
+				in
+				  Source
+
+	annotation PBI_ResultType = Table
+
