@@ -202,7 +202,7 @@ formato PBIP)
 
 ## Uso de IA
 
-Usé Claude (Anthropic) como asistente en tres tareas concretas:
+Usé Claude Code (Anthropic) como asistente en tres tareas concretas:
 
 - **Depuración:** revisión de código y resolución de errores.
 - **Documentación:** mejora de la redacción del informe y de este README.
